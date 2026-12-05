@@ -19,8 +19,8 @@ jobs:
             runner: ubuntu-latest
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           targets: ${{ matrix.target }}
       - run: cargo install cross --locked
@@ -31,7 +31,7 @@ jobs:
             -C "target/${{ matrix.target }}/release" dozor
           sha256sum "dozor-${{ github.ref_name }}-${{ matrix.target }}.tar.gz" \
             > "dozor-${{ github.ref_name }}-${{ matrix.target }}.tar.gz.sha256"
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           files: |
             dozor-*.tar.gz
