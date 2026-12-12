@@ -17,8 +17,8 @@ name = "dozor"
 path = "src/main.rs"
 
 [dependencies]
-dozor-core = { path = "../dozor-core", version = "0.1.0" }
-dozor-osv = { path = "../dozor-osv", version = "0.1.0" }
-dozor-vers = { path = "../dozor-vers", version = "0.1.0" }
+dozor-core = { path = "../dozor-core", version = "0.2.0" }
+dozor-osv = { path = "../dozor-osv", version = "0.2.0" }
+dozor-vers = { path = "../dozor-vers", version = "0.2.0" }
 clap = { workspace = true }
 serde_json = { workspace = true }

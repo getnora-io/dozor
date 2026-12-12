@@ -159,7 +159,7 @@ dependencies = [
 
 [[package]]
 name = "dozor"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "clap",
  "dozor-core",
@@ -170,7 +170,7 @@ dependencies = [
 
 [[package]]
 name = "dozor-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "dozor-osv",
  "dozor-vers",
@@ -182,7 +182,7 @@ dependencies = [
 
 [[package]]
 name = "dozor-osv"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "dozor-vers",
  "serde",
@@ -193,7 +193,7 @@ dependencies = [
 
 [[package]]
 name = "dozor-vers"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "semver",
 ]

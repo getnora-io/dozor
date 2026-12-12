@@ -6,6 +6,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-12
+
 ### Added
 - Release tarballs come with SLSA level 3 provenance, `dozor-<version>.intoto.jsonl` in the
   release, checkable with `slsa-verifier verify-artifact` (#7).
@@ -70,5 +72,6 @@ First release. npm only.
   (contract D-6, OPEN). The retained index is 24.9 MB; the gap is transient
   build allocation.
 
-[Unreleased]: https://github.com/getnora-io/dozor/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/getnora-io/dozor/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/getnora-io/dozor/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/getnora-io/dozor/releases/tag/v0.1.0

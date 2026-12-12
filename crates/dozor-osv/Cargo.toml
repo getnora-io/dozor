@@ -12,7 +12,7 @@ categories = ["parser-implementations"]
 description = "Streaming reader for OSV.dev bulk exports. Builds a compact in-memory index."
 
 [dependencies]
-dozor-vers = { path = "../dozor-vers", version = "0.1.0" }
+dozor-vers = { path = "../dozor-vers", version = "0.2.0" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 zip = { workspace = true }
