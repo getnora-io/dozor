@@ -12,8 +12,8 @@ categories = ["development-tools"]
 description = "Policy, inventory and the deterministic derivation of a NORA blocklist."
 
 [dependencies]
-dozor-vers = { path = "../dozor-vers", version = "0.2.0" }
-dozor-osv = { path = "../dozor-osv", version = "0.2.0" }
+dozor-vers = { path = "../dozor-vers", version = "0.2.1" }
+dozor-osv = { path = "../dozor-osv", version = "0.2.1" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
