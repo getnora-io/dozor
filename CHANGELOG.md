@@ -6,6 +6,8 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.1] — 2026-12-12
+
 ### Fixed
 - Release provenance verifies with `slsa-verifier`: the SLSA generator is called by version tag,
   and the release workflow verifies both tarballs before it finishes. The provenance attached
@@ -77,6 +79,7 @@ First release. npm only.
   (contract D-6, OPEN). The retained index is 24.9 MB; the gap is transient
   build allocation.
 
-[Unreleased]: https://github.com/getnora-io/dozor/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/getnora-io/dozor/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/getnora-io/dozor/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/getnora-io/dozor/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/getnora-io/dozor/releases/tag/v0.1.0
