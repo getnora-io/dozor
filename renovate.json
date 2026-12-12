@@ -8,6 +8,12 @@
   "prConcurrentLimit": 3,
   "labels": ["dependencies"],
   "packageRules": [
-    { "matchManagers": ["cargo"], "matchUpdateTypes": ["minor", "patch"], "groupName": "cargo (non-major)" }
+    { "matchManagers": ["cargo"], "matchUpdateTypes": ["minor", "patch"], "groupName": "cargo (non-major)" },
+    {
+      "description": "The SLSA generator stays on a version tag: slsa-verifier rejects provenance from a generator called by hash (#10)",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["slsa-framework/slsa-github-generator"],
+      "pinDigests": false
+    }
   ]
 }

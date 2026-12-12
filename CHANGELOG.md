@@ -6,6 +6,11 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+- Release provenance verifies with `slsa-verifier`: the SLSA generator is called by version tag,
+  and the release workflow verifies both tarballs before it finishes. The provenance attached
+  to 0.2.0 does not verify (#10).
+
 ## [0.2.0] — 2026-12-12
 
 ### Added
