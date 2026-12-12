@@ -31,8 +31,53 @@ jobs:
             -C "target/${{ matrix.target }}/release" dozor
           sha256sum "dozor-${{ github.ref_name }}-${{ matrix.target }}.tar.gz" \
             > "dozor-${{ github.ref_name }}-${{ matrix.target }}.tar.gz.sha256"
+      # The provenance below is computed from these files, the ones this run built,
+      # not from whatever the release holds by the time it runs.
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: tarball-${{ matrix.target }}
+          path: dozor-*.tar.gz
+          if-no-files-found: error
+          retention-days: 1
       - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           files: |
             dozor-*.tar.gz
             dozor-*.tar.gz.sha256
+
+  hashes:
+    name: Provenance subjects
+    needs: binaries
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      hash: ${{ steps.hash.outputs.hash }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: tarball-*
+          merge-multiple: true
+      - name: sha256 of both tarballs
+        id: hash
+        run: |
+          set -euo pipefail
+          test "$(ls dozor-*.tar.gz | wc -l)" -eq 2
+          sha256sum dozor-*.tar.gz | tee /dev/stderr | base64 -w0 > hash.txt
+          echo "hash=$(cat hash.txt)" >> "$GITHUB_OUTPUT"
+
+  provenance:
+    name: SLSA Provenance
+    needs: hashes
+    if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      actions: read
+      id-token: write
+      contents: write
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@f7dd8c54c2067bafc12ca7a55595d5ee9b75204a # v2.1.0
+    with:
+      base64-subjects: "${{ needs.hashes.outputs.hash }}"
+      provenance-name: "dozor-${{ github.ref_name }}.intoto.jsonl"
+      upload-assets: true
+      compile-generator: true

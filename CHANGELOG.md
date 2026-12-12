@@ -6,6 +6,10 @@ this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- Release tarballs come with SLSA level 3 provenance, `dozor-<version>.intoto.jsonl` in the
+  release, checkable with `slsa-verifier verify-artifact` (#7).
+
 ### Changed
 - **Closed by default** (D-ADR-10). A policy that sets nothing blocks as much as the feed
   allows; every setting that blocks less is a line in the policy:

@@ -1,0 +1,12 @@
+[default.extend-words]
+# intentional typos: a misspelt value and a misspelt key the policy loader must refuse
+# (dozor-core/src/policy.rs, dozor/tests/cli.rs, contracts.json)
+blcok = "blcok"
+malicous = "malicous"
+# `ba`, `bb`: the bytes of build a and build b in the determinism test (dozor/tests/cli.rs)
+ba = "ba"
+# in-toto attestation files: `.intoto.jsonl` (release.yml, CHANGELOG.md)
+intoto = "intoto"
+
+[files]
+extend-exclude = ["*.lock", "target/"]
