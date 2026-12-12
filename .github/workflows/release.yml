@@ -75,9 +75,37 @@ jobs:
       actions: read
       id-token: write
       contents: write
-    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@f7dd8c54c2067bafc12ca7a55595d5ee9b75204a # v2.1.0
+    # By tag, not by hash: slsa-verifier accepts provenance only from a generator
+    # called as @vX.Y.Z (the generator's README; slsa-framework/slsa-verifier#12).
+    # Called by hash, 0.2.0 shipped provenance that does not verify (#10).
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
     with:
       base64-subjects: "${{ needs.hashes.outputs.hash }}"
       provenance-name: "dozor-${{ github.ref_name }}.intoto.jsonl"
       upload-assets: true
       compile-generator: true
+
+  # The release fails here, not later in a user's hands, if its provenance does
+  # not verify (#10).
+  verify-provenance:
+    name: Verify provenance
+    needs: provenance
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: download the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --dir rel --pattern "dozor-*"
+      - name: install slsa-verifier 2.7.0
+        run: |
+          set -euo pipefail
+          curl -sSfL -o slsa-verifier \
+            https://github.com/slsa-framework/slsa-verifier/releases/download/v2.7.0/slsa-verifier-linux-amd64
+          echo "499befb675efcca9001afe6e5156891b91e71f9c07ab120a8943979f85cc82e6  slsa-verifier" | sha256sum -c -
+          chmod +x slsa-verifier
+      - name: verify both tarballs
+        run: SLSA_VERIFIER=./slsa-verifier ./scripts/verify-provenance.sh "$GITHUB_REF_NAME" rel "github.com/$GITHUB_REPOSITORY"
